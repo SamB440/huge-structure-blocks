@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ServerboundSetStructureBlockPacket;
-import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
@@ -34,15 +33,15 @@ public class ClientUpdateStructureBlockUnlimit {
     public void readInts(FriendlyByteBuf input, CallbackInfo ci) {
         final int newStructureSize = HugeStructureBlocksMod.NEW_STRUCTURE_SIZE;
         this.offset = new BlockPos(
-                Mth.clamp(input.readInt(), -newStructureSize, newStructureSize),
-                Mth.clamp(input.readInt(), -newStructureSize, newStructureSize),
-                Mth.clamp(input.readInt(), -newStructureSize, newStructureSize)
+                Math.clamp(input.readInt(), -newStructureSize, newStructureSize),
+                Math.clamp(input.readInt(), -newStructureSize, newStructureSize),
+                Math.clamp(input.readInt(), -newStructureSize, newStructureSize)
         );
 
         this.size = new BlockPos(
-                Mth.clamp(input.readInt(), 0, newStructureSize),
-                Mth.clamp(input.readInt(), 0, newStructureSize),
-                Mth.clamp(input.readInt(), 0, newStructureSize)
+                Math.clamp(input.readInt(), 0, newStructureSize),
+                Math.clamp(input.readInt(), 0, newStructureSize),
+                Math.clamp(input.readInt(), 0, newStructureSize)
         );
     }
 
